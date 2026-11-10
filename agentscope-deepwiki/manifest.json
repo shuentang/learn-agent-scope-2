@@ -1,0 +1,478 @@
+[
+ {
+  "i": 1,
+  "num": "1",
+  "title": "Overview",
+  "file": "01-overview.md",
+  "chars": 7483
+ },
+ {
+  "i": 2,
+  "num": "1.1",
+  "title": "Installation and Setup",
+  "file": "02-installation-and-setup.md",
+  "chars": 11508
+ },
+ {
+  "i": 3,
+  "num": "1.2",
+  "title": "Core Concepts and Architecture",
+  "file": "03-core-concepts-and-architecture.md",
+  "chars": 12394
+ },
+ {
+  "i": 4,
+  "num": "2",
+  "title": "Agent System",
+  "file": "04-agent-system.md",
+  "chars": 10179
+ },
+ {
+  "i": 5,
+  "num": "2.1",
+  "title": "Agent Class and ReAct Loop",
+  "file": "05-agent-class-and-react-loop.md",
+  "chars": 9866
+ },
+ {
+  "i": 6,
+  "num": "2.2",
+  "title": "Agent Configuration",
+  "file": "06-agent-configuration.md",
+  "chars": 9058
+ },
+ {
+  "i": 7,
+  "num": "2.3",
+  "title": "Agent State and Context",
+  "file": "07-agent-state-and-context.md",
+  "chars": 7584
+ },
+ {
+  "i": 8,
+  "num": "2.4",
+  "title": "Message Protocol and Content Blocks",
+  "file": "08-message-protocol-and-content-blocks.md",
+  "chars": 13081
+ },
+ {
+  "i": 9,
+  "num": "2.5",
+  "title": "Middleware System",
+  "file": "09-middleware-system.md",
+  "chars": 8387
+ },
+ {
+  "i": 10,
+  "num": "2.6",
+  "title": "Permission System",
+  "file": "10-permission-system.md",
+  "chars": 11023
+ },
+ {
+  "i": 11,
+  "num": "2.7",
+  "title": "Pipelines, SOP Engine, and A2A Agents",
+  "file": "11-pipelines-sop-engine-and-a2a-agents.md",
+  "chars": 9703
+ },
+ {
+  "i": 12,
+  "num": "3",
+  "title": "Model Integration",
+  "file": "12-model-integration.md",
+  "chars": 11366
+ },
+ {
+  "i": 13,
+  "num": "3.1",
+  "title": "ChatModelBase and Provider Architecture",
+  "file": "13-chatmodelbase-and-provider-architecture.md",
+  "chars": 10010
+ },
+ {
+  "i": 14,
+  "num": "3.2",
+  "title": "DashScope Integration",
+  "file": "14-dashscope-integration.md",
+  "chars": 7170
+ },
+ {
+  "i": 15,
+  "num": "3.3",
+  "title": "OpenAI and Compatible APIs",
+  "file": "15-openai-and-compatible-apis.md",
+  "chars": 11118
+ },
+ {
+  "i": 16,
+  "num": "3.4",
+  "title": "Gemini and Anthropic Integrations",
+  "file": "16-gemini-and-anthropic-integrations.md",
+  "chars": 7576
+ },
+ {
+  "i": 17,
+  "num": "3.5",
+  "title": "Message Formatters",
+  "file": "17-message-formatters.md",
+  "chars": 14629
+ },
+ {
+  "i": 18,
+  "num": "3.6",
+  "title": "Streaming, Structured Output, and Tool Calling",
+  "file": "18-streaming-structured-output-and-tool-calling.md",
+  "chars": 7672
+ },
+ {
+  "i": 19,
+  "num": "3.7",
+  "title": "Embedding Models",
+  "file": "19-embedding-models.md",
+  "chars": 10259
+ },
+ {
+  "i": 20,
+  "num": "3.8",
+  "title": "Text-to-Speech (TTS) Models",
+  "file": "20-text-to-speech-tts-models.md",
+  "chars": 10745
+ },
+ {
+  "i": 21,
+  "num": "3.9",
+  "title": "Classifier Models",
+  "file": "21-classifier-models.md",
+  "chars": 8978
+ },
+ {
+  "i": 22,
+  "num": "3.10",
+  "title": "Model Routing",
+  "file": "22-model-routing.md",
+  "chars": 6926
+ },
+ {
+  "i": 23,
+  "num": "3.11",
+  "title": "Speech Recognition (ASR) Models",
+  "file": "23-speech-recognition-asr-models.md",
+  "chars": 6744
+ },
+ {
+  "i": 24,
+  "num": "4",
+  "title": "Tool System",
+  "file": "24-tool-system.md",
+  "chars": 6242
+ },
+ {
+  "i": 25,
+  "num": "4.1",
+  "title": "Toolkit Core Architecture",
+  "file": "25-toolkit-core-architecture.md",
+  "chars": 10167
+ },
+ {
+  "i": 26,
+  "num": "4.2",
+  "title": "Tool Registration and Adapters",
+  "file": "26-tool-registration-and-adapters.md",
+  "chars": 8994
+ },
+ {
+  "i": 27,
+  "num": "4.3",
+  "title": "Built-in Tools and Skills",
+  "file": "27-built-in-tools-and-skills.md",
+  "chars": 13925
+ },
+ {
+  "i": 28,
+  "num": "4.4",
+  "title": "MCP Integration",
+  "file": "28-mcp-integration.md",
+  "chars": 6937
+ },
+ {
+  "i": 29,
+  "num": "5",
+  "title": "Workspace System",
+  "file": "29-workspace-system.md",
+  "chars": 9784
+ },
+ {
+  "i": 30,
+  "num": "5.1",
+  "title": "WorkspaceBase and LocalWorkspace",
+  "file": "30-workspacebase-and-localworkspace.md",
+  "chars": 8710
+ },
+ {
+  "i": 31,
+  "num": "5.2",
+  "title": "Docker, E2B, K8s, Daytona, OpenSandbox, Bubblewrap, and AppleContainer Workspaces",
+  "file": "31-docker-e2b-k8s-daytona-opensandbox-bubblewrap-and-appleconta.md",
+  "chars": 11008
+ },
+ {
+  "i": 32,
+  "num": "5.3",
+  "title": "Workspace Manager",
+  "file": "32-workspace-manager.md",
+  "chars": 9205
+ },
+ {
+  "i": 33,
+  "num": "6",
+  "title": "Agent Service (App Layer)",
+  "file": "33-agent-service-app-layer.md",
+  "chars": 7356
+ },
+ {
+  "i": 34,
+  "num": "6.1",
+  "title": "App Factory and Routers",
+  "file": "34-app-factory-and-routers.md",
+  "chars": 13812
+ },
+ {
+  "i": 35,
+  "num": "6.2",
+  "title": "Storage Layer and Message Bus",
+  "file": "35-storage-layer-and-message-bus.md",
+  "chars": 13173
+ },
+ {
+  "i": 36,
+  "num": "6.3",
+  "title": "Session Management and Chat Execution",
+  "file": "36-session-management-and-chat-execution.md",
+  "chars": 11609
+ },
+ {
+  "i": 37,
+  "num": "6.4",
+  "title": "Scheduler and Scheduled Tasks",
+  "file": "37-scheduler-and-scheduled-tasks.md",
+  "chars": 9255
+ },
+ {
+  "i": 38,
+  "num": "6.5",
+  "title": "Agent Teams",
+  "file": "38-agent-teams.md",
+  "chars": 7837
+ },
+ {
+  "i": 39,
+  "num": "6.6",
+  "title": "Hub System",
+  "file": "39-hub-system.md",
+  "chars": 9103
+ },
+ {
+  "i": 40,
+  "num": "6.7",
+  "title": "Channel System",
+  "file": "40-channel-system.md",
+  "chars": 10396
+ },
+ {
+  "i": 41,
+  "num": "6.8",
+  "title": "Resource Access Policy",
+  "file": "41-resource-access-policy.md",
+  "chars": 11680
+ },
+ {
+  "i": 42,
+  "num": "7",
+  "title": "Observability",
+  "file": "42-observability.md",
+  "chars": 6434
+ },
+ {
+  "i": 43,
+  "num": "7.1",
+  "title": "OpenTelemetry Integration",
+  "file": "43-opentelemetry-integration.md",
+  "chars": 8858
+ },
+ {
+  "i": 44,
+  "num": "7.2",
+  "title": "Tracing Middleware and Decorators",
+  "file": "44-tracing-middleware-and-decorators.md",
+  "chars": 7210
+ },
+ {
+  "i": 45,
+  "num": "8",
+  "title": "Web UI",
+  "file": "45-web-ui.md",
+  "chars": 10864
+ },
+ {
+  "i": 46,
+  "num": "8.1",
+  "title": "Frontend Architecture and API Client",
+  "file": "46-frontend-architecture-and-api-client.md",
+  "chars": 11436
+ },
+ {
+  "i": 47,
+  "num": "8.2",
+  "title": "Chat Components and Tool Renderers",
+  "file": "47-chat-components-and-tool-renderers.md",
+  "chars": 9593
+ },
+ {
+  "i": 48,
+  "num": "8.3",
+  "title": "Agent and Credential Management UI",
+  "file": "48-agent-and-credential-management-ui.md",
+  "chars": 8312
+ },
+ {
+  "i": 49,
+  "num": "8.4",
+  "title": "Panel System and Workspace UI",
+  "file": "49-panel-system-and-workspace-ui.md",
+  "chars": 8621
+ },
+ {
+  "i": 50,
+  "num": "9",
+  "title": "Advanced Topics",
+  "file": "50-advanced-topics.md",
+  "chars": 10845
+ },
+ {
+  "i": 51,
+  "num": "9.1",
+  "title": "Multimodal Content Handling",
+  "file": "51-multimodal-content-handling.md",
+  "chars": 12185
+ },
+ {
+  "i": 52,
+  "num": "9.2",
+  "title": "Human-in-the-Loop and External Execution",
+  "file": "52-human-in-the-loop-and-external-execution.md",
+  "chars": 7319
+ },
+ {
+  "i": 53,
+  "num": "9.3",
+  "title": "Extending AgentScope",
+  "file": "53-extending-agentscope.md",
+  "chars": 8313
+ },
+ {
+  "i": 54,
+  "num": "9.4",
+  "title": "CI/CD and Development Workflow",
+  "file": "54-ci-cd-and-development-workflow.md",
+  "chars": 11199
+ },
+ {
+  "i": 55,
+  "num": "9.5",
+  "title": "Long-term Memory",
+  "file": "55-long-term-memory.md",
+  "chars": 8596
+ },
+ {
+  "i": 56,
+  "num": "9.5.1",
+  "title": "Mem0 Middleware",
+  "file": "56-mem0-middleware.md",
+  "chars": 7832
+ },
+ {
+  "i": 57,
+  "num": "9.5.2",
+  "title": "ReMeMiddleware",
+  "file": "57-rememiddleware.md",
+  "chars": 11803
+ },
+ {
+  "i": 58,
+  "num": "9.5.3",
+  "title": "AgenticMemoryMiddleware",
+  "file": "58-agenticmemorymiddleware.md",
+  "chars": 8994
+ },
+ {
+  "i": 59,
+  "num": "9.6",
+  "title": "Terminal Console and TUI Interfaces",
+  "file": "59-terminal-console-and-tui-interfaces.md",
+  "chars": 13350
+ },
+ {
+  "i": 60,
+  "num": "10",
+  "title": "RAG System",
+  "file": "60-rag-system.md",
+  "chars": 8041
+ },
+ {
+  "i": 61,
+  "num": "10.1",
+  "title": "RAG Core Pipeline",
+  "file": "61-rag-core-pipeline.md",
+  "chars": 10098
+ },
+ {
+  "i": 62,
+  "num": "10.2",
+  "title": "Vector Store Backends",
+  "file": "62-vector-store-backends.md",
+  "chars": 6395
+ },
+ {
+  "i": 63,
+  "num": "10.3",
+  "title": "RAG Service Layer",
+  "file": "63-rag-service-layer.md",
+  "chars": 11870
+ },
+ {
+  "i": 64,
+  "num": "10.4",
+  "title": "RAGMiddleware",
+  "file": "64-ragmiddleware.md",
+  "chars": 6975
+ },
+ {
+  "i": 65,
+  "num": "11",
+  "title": "Realtime Voice Agents",
+  "file": "65-realtime-voice-agents.md",
+  "chars": 4676
+ },
+ {
+  "i": 66,
+  "num": "11.1",
+  "title": "RealtimeModelBase and Provider Implementations",
+  "file": "66-realtimemodelbase-and-provider-implementations.md",
+  "chars": 13486
+ },
+ {
+  "i": 67,
+  "num": "11.2",
+  "title": "Realtime Events, Transports, and the RealtimeAgent",
+  "file": "67-realtime-events-transports-and-the-realtimeagent.md",
+  "chars": 9250
+ },
+ {
+  "i": 68,
+  "num": "12",
+  "title": "Glossary",
+  "file": "68-glossary.md",
+  "chars": 9909
+ }
+]
