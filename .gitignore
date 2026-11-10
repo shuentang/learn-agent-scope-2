@@ -5,7 +5,6 @@ __pycache__/
 .pytest_cache/
 .serena/
 
-# AgentScope 源码和中文文档为学习依赖副本；仅记录本地新增的开发依赖声明。
-agentscope/*
-!agentscope/pyproject.toml
+# AgentScope 源码和中文文档为学习依赖副本，分别由其自身仓库管理。
+agentscope/
 agentscope-docs/
