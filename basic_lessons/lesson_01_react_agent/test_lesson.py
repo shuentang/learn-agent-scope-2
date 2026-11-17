@@ -141,7 +141,7 @@ class ReActAgentLessonTest(IsolatedAsyncioTestCase):
 
     async def test_settings_reads_required_deepseek_fields(self) -> None:
         with TemporaryDirectory() as temp_dir:
-            env_path = Path(temp_dir) / ".env"
+            env_path = Path(temp_dir) / "lesson.env"
             env_path.write_text(
                 "LLM_URL=https://example.test\n"
                 "LLM_API_KEY=test-key\n"
@@ -171,7 +171,7 @@ class ReActAgentLessonTest(IsolatedAsyncioTestCase):
 
     async def test_process_environment_has_priority_over_env_file(self) -> None:
         with TemporaryDirectory() as temp_dir:
-            env_path = Path(temp_dir) / ".env"
+            env_path = Path(temp_dir) / "lesson.env"
             env_path.write_text("LESSON_TEST_VALUE=file-value\n", encoding="utf-8")
             os.environ["LESSON_TEST_VALUE"] = "process-value"
             self.addCleanup(os.environ.pop, "LESSON_TEST_VALUE", None)

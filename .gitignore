@@ -1,9 +1,14 @@
 .env
 .venv/
+.mem0/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .serena/
+logs/
+high_lessons/lesson_02_session_persistence/runtime/
+basic_lessons/lesson_03_model_context_middleware/runtime_output/
+basic_lessons/lesson_06_workspace_offloader/runtime-workspace/
 
 # AgentScope 源码和中文文档为学习依赖副本，分别由其自身仓库管理。
 agentscope/

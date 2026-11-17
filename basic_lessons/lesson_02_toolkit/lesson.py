@@ -1,36 +1,35 @@
-"""模块 2：统一调用 Python Tool、MCP Tool 与 Skill。"""
+"""模块 2：Toolkit 离线场景与真实 DeepSeek Agent 入口。"""
 
+import argparse
 import asyncio
-import json
 
-from lesson_app.service import build_demo_toolkit, collect_response_text
-from agentscope.message import ToolCallBlock
 from agentscope.state import AgentState
+
+from lesson_app.config import DeepSeekSettings
+from lesson_app.service import close_demo_toolkit, open_demo_toolkit, run_deepseek_toolkit_demo, run_scenario
 
 
 async def main() -> None:
-    """运行不依赖网络的 Toolkit 演示。"""
-    toolkit = build_demo_toolkit()
-    state = AgentState()
-    calls = (
-        ToolCallBlock(
-            id="python-1",
-            name="lookup_part",
-            input=json.dumps({"part_number": "ABC-100"}),
-        ),
-        ToolCallBlock(
-            id="mcp-1",
-            name="mcp__catalog__lookup_part",
-            input=json.dumps({"part_number": "ABC-100"}),
-        ),
-        ToolCallBlock(
-            id="skill-1",
-            name="Skill",
-            input=json.dumps({"skill": "part_lookup"}),
-        ),
-    )
-    for call in calls:
-        print(f"{call.name}: {await collect_response_text(toolkit, call, state)}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=("offline", "deepseek"), default="deepseek")
+    parser.add_argument("--question", default="我的车报码 P0302，请查询含义并给出检查建议。")
+    args = parser.parse_args()
+
+    if args.mode == "offline":
+        toolkit, mcp_client = await open_demo_toolkit()
+        try:
+            for scenario, value in (("diagnosis", "P0302"), ("parts", "点火线圈"), ("aftersales", "A10086")):
+                skill, result = await run_scenario(toolkit, scenario, value, AgentState())
+                print(f"[{scenario}] Skill: {skill.splitlines()[0]}")
+                print(f"[{scenario}] Tool: {result}")
+        finally:
+            await close_demo_toolkit(mcp_client)
+        return
+
+    result = await run_deepseek_toolkit_demo(args.question, DeepSeekSettings.from_env())
+    print(f"Tool 调用顺序: {' -> '.join(result.tool_names) or '无'}")
+    print(f"事件类型: {', '.join(dict.fromkeys(result.event_types))}")
+    print(f"回答: {result.answer}")
 
 
 if __name__ == "__main__":

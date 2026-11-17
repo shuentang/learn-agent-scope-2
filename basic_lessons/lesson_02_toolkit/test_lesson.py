@@ -1,4 +1,4 @@
-"""模块 2 的 Toolkit 注册、调用、错误与并发测试。"""
+"""模块 2 的真实 MCP discovery、场景映射、异常与并发测试。"""
 
 import asyncio
 import json
@@ -8,93 +8,64 @@ from agentscope.message import ToolCallBlock
 from agentscope.state import AgentState
 from agentscope.tool import ToolResponse
 
-from lesson_app.service import build_demo_toolkit, collect_response_text
+from lesson_app.service import build_http_mcp_client, close_demo_toolkit, collect_response_text, open_demo_toolkit, run_scenario
 
 
 class ToolkitLessonTest(IsolatedAsyncioTestCase):
-    """所有测试使用本地 Python 函数、fake MCP session 与本地 Skill。"""
+    """每个用例启动独立 stdio MCP Server，不依赖外网或模型。"""
 
     async def asyncSetUp(self) -> None:
-        self.toolkit = build_demo_toolkit()
-        self.state = AgentState()
+        self.toolkit, self.mcp_client = await open_demo_toolkit()
 
-    async def test_registers_python_mcp_and_skill_viewer(self) -> None:
+    async def asyncTearDown(self) -> None:
+        await close_demo_toolkit(self.mcp_client)
+
+    async def test_discovers_python_mcp_and_skill_viewer(self) -> None:
         schemas = await self.toolkit.get_tool_schemas()
         names = {schema["function"]["name"] for schema in schemas}
-        self.assertSetEqual(
-            names,
-            {"lookup_part", "mcp__catalog__lookup_part", "Skill"},
-        )
-
-        python_result = await collect_response_text(
+        self.assertSetEqual(names, {"normalize_vin", "mcp__vehicle_service__query_dtc", "mcp__vehicle_service__search_parts", "mcp__vehicle_service__query_order", "Skill"})
+        result = await collect_response_text(
             self.toolkit,
-            ToolCallBlock(
-                id="python-1",
-                name="lookup_part",
-                input=json.dumps({"part_number": "ABC-100"}),
-            ),
-            self.state,
+            ToolCallBlock(id="python-vin", name="normalize_vin", input=json.dumps({"vin": "1hgcm82633a004352"})),
+            AgentState(),
         )
-        mcp_result = await collect_response_text(
-            self.toolkit,
-            ToolCallBlock(
-                id="mcp-1",
-                name="mcp__catalog__lookup_part",
-                input=json.dumps({"part_number": "ABC-100"}),
-            ),
-            self.state,
+        self.assertIn('"source": "python"', result)
+        self.assertIn('"vin": "1HGCM82633A004352"', result)
+
+    async def test_runs_three_skill_scenarios_against_discovered_mcp_tools(self) -> None:
+        diagnosis_skill, diagnosis = await run_scenario(self.toolkit, "diagnosis", "P0302", AgentState())
+        parts_skill, parts = await run_scenario(self.toolkit, "parts", "点火线圈", AgentState())
+        aftersales_skill, aftersales = await run_scenario(self.toolkit, "aftersales", "A10086", AgentState())
+        self.assertIn("汽车诊断", diagnosis_skill)
+        self.assertIn("P0302", diagnosis)
+        self.assertIn("汽车配件", parts_skill)
+        self.assertIn("点火线圈", parts)
+        self.assertIn("售后", aftersales_skill)
+        self.assertIn("A10086", aftersales)
+
+    async def test_returns_error_response_and_rejects_unknown_scenario(self) -> None:
+        response = None
+        async for item in self.toolkit.call_tool(ToolCallBlock(id="missing", name="does_not_exist", input="{}"), AgentState()):
+            if isinstance(item, ToolResponse):
+                response = item
+        assert response is not None
+        self.assertEqual(response.state, "error")
+        self.assertIn("ToolNotFoundError", response.content[0].text)
+        with self.assertRaisesRegex(ValueError, "未知场景"):
+            await run_scenario(self.toolkit, "unknown", "x", AgentState())
+
+    async def test_concurrent_scenarios_keep_results_isolated(self) -> None:
+        results = await asyncio.gather(
+            run_scenario(self.toolkit, "diagnosis", "P0302", AgentState()),
+            run_scenario(self.toolkit, "aftersales", "B20001", AgentState()),
         )
-        skill_result = await collect_response_text(
-            self.toolkit,
-            ToolCallBlock(
-                id="skill-1",
-                name="Skill",
-                input=json.dumps({"skill": "part_lookup"}),
-            ),
-            self.state,
-        )
+        self.assertIn("P0302", results[0][1])
+        self.assertNotIn("B20001", results[0][1])
+        self.assertIn("B20001", results[1][1])
+        self.assertNotIn("P0302", results[1][1])
 
-        self.assertIn('"source": "python"', python_result)
-        self.assertEqual(mcp_result, "mcp:ABC-100")
-        self.assertIn("零件查询", skill_result)
-
-    async def test_converts_tool_and_lookup_failures_to_error_response(self) -> None:
-        async def response_for(call: ToolCallBlock) -> ToolResponse:
-            response = None
-            async for item in self.toolkit.call_tool(call, self.state):
-                if isinstance(item, ToolResponse):
-                    response = item
-            assert response is not None
-            return response
-
-        python_failure = await response_for(
-            ToolCallBlock(
-                id="bad-python",
-                name="lookup_part",
-                input=json.dumps({"part_number": ""}),
-            ),
-        )
-        missing_failure = await response_for(
-            ToolCallBlock(id="missing", name="does_not_exist", input="{}"),
-        )
-
-        self.assertEqual(python_failure.state, "error")
-        self.assertIn("part_number 不能为空", python_failure.content[0].text)
-        self.assertEqual(missing_failure.state, "error")
-        self.assertIn("ToolNotFoundError", missing_failure.content[0].text)
-
-    async def test_concurrent_mcp_calls_keep_call_ids_and_results_isolated(self) -> None:
-        async def call(part_number: str) -> tuple[str, str]:
-            tool_call = ToolCallBlock(
-                id=f"mcp-{part_number}",
-                name="mcp__catalog__lookup_part",
-                input=json.dumps({"part_number": part_number}),
-            )
-            text = await collect_response_text(self.toolkit, tool_call, AgentState())
-            return tool_call.id, text
-
-        results = await asyncio.gather(call("AAA-1"), call("BBB-2"))
-        self.assertEqual(
-            set(results),
-            {("mcp-AAA-1", "mcp:AAA-1"), ("mcp-BBB-2", "mcp:BBB-2")},
-        )
+    async def test_http_client_is_configured_without_connecting_to_network(self) -> None:
+        client = build_http_mcp_client("https://example.invalid/mcp", timeout=7.5)
+        self.assertFalse(client.is_stateful)
+        self.assertEqual(client.mcp_config.url, "https://example.invalid/mcp")
+        self.assertEqual(client.mcp_config.timeout, 7.5)

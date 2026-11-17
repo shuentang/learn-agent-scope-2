@@ -1,8 +1,7 @@
 """将真实模型与 ReAct、结构化输出和 HITL 场景连接起来。"""
 
+import logging
 from collections.abc import AsyncGenerator
-
-from loguru import logger
 
 from agentscope.event import (
     AgentEvent,
@@ -19,6 +18,9 @@ from .model_factory import build_deepseek_agent
 from .schemas import LiveRunResult, WeatherReport
 
 
+logger = logging.getLogger(__name__)
+
+
 async def _collect_events(stream: AsyncGenerator[AgentEvent, None]) -> list[AgentEvent]:
     """消费 reply_stream 并记录可关联的事件元数据。"""
     events: list[AgentEvent] = []
@@ -26,7 +28,7 @@ async def _collect_events(stream: AsyncGenerator[AgentEvent, None]) -> list[Agen
         events.append(event)
         if not event.type.endswith("DELTA"):
             logger.info(
-                "event={} reply_id={} tool_call_id={}",
+                "event=%s reply_id=%s tool_call_id=%s",
                 event.type,
                 getattr(event, "reply_id", "-"),
                 getattr(event, "tool_call_id", "-"),
