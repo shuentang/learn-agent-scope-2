@@ -1,0 +1,22 @@
+services:
+  bge-m3-embedding:
+    build: .
+    image: local/bge-m3-embedding:latest
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /models/bge-m3
+      MODEL_NAME: bge-m3
+      MODEL_DEVICE: cuda
+      USE_FP16: "true"
+      MAX_BATCH_SIZE: "64"
+      MODEL_MAX_LENGTH: "512"
+      # 如需鉴权，取消下一行注释并设置真实值，不要提交密钥。
+      # EMBEDDING_API_KEY: change-me
+    volumes:
+      - type: bind
+        source: D:/model/bge-m3
+        target: /models/bge-m3
+        read_only: true
+    gpus: all
+    restart: unless-stopped

@@ -18,7 +18,7 @@ from agentscope.message import Msg, TextBlock
 from lesson_app import service as service_module
 from lesson_app.config import Settings
 from lesson_app.knowledge import load_sae_chunks
-from lesson_app.service import ask_agent, extract_dtc_code, search_excel
+from lesson_app.service import ask_agent, extract_dtc_code, index_excel, search_excel
 
 
 HEADERS = ["code", "title", "description", "brand", "source_file", "category"]
@@ -239,6 +239,32 @@ class SearchExcelTest(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(captured["filter"])
         self.assertEqual(rows[0]["title"], "怠速不稳")
         self.assertEqual(rows[0]["score"], 0.82)
+
+
+class IndexExcelTest(unittest.IsolatedAsyncioTestCase):
+    async def test_uses_non_overlapping_batches_of_one_hundred(self) -> None:
+        chunks = [SimpleNamespace(metadata={"code": f"P{i:04d}"}) for i in range(201)]
+
+        class RecordingKnowledgeBase:
+            def __init__(self) -> None:
+                self.sizes: list[int] = []
+
+            async def insert_document(self, batch, document_id):
+                self.sizes.append(len(batch))
+
+        knowledge_base = RecordingKnowledgeBase()
+        with (
+            patch.object(service_module, "load_sae_chunks", return_value=chunks),
+            patch.object(
+                service_module,
+                "build_knowledge_base",
+                return_value=(FakeStore(), knowledge_base),
+            ),
+        ):
+            indexed = await index_excel(make_settings())
+
+        self.assertEqual(indexed, 201)
+        self.assertEqual(knowledge_base.sizes, [100, 100, 1])
 
 
 class AskAgentTest(unittest.IsolatedAsyncioTestCase):

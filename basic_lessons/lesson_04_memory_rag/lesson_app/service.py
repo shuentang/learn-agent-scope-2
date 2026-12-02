@@ -38,7 +38,7 @@ async def index_excel(settings: Settings, codes: set[str] | None = None) -> int:
     async with store:
         # EmbeddingModelBase 会并发处理一次调用中的所有 batch。外层分批可
         # 防止 9,533 条 Excel 记录同时触发数百个 DashScope 请求。
-        for start in range(0, len(chunks), 10):
+        for start in range(0, len(chunks), 100):
             await knowledge_base.insert_document(
                 chunks[start : start + 100],
                 document_id=settings.excel_path.name,
